@@ -1,0 +1,69 @@
+.contentContainer {
+  margin-bottom: calc(var(--concorde-spacing) * 3);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  // Too narrow for title and action together: the action wraps under the title, right-aligned
+  flex-wrap: wrap;
+  gap: calc(var(--concorde-spacing) * 2);
+}
+
+.titleRow > .title {
+  // Wraps its own text instead of pushing the row wider than the screen
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+  text-align: right;
+}
+
+.title {
+  font-weight: 600;
+  line-height: initial;
+  color: var(--concorde-accent-color, var(--concorde-primary-color));
+}
+
+.subtitle {
+  margin-top: calc(var(--concorde-spacing) * 2);
+}
+
+.required {
+  // Decorative: the required state is announced by the control itself
+  // (aria-required or its description), not by the heading that names it
+  &:has(.title) {
+    .title::after {
+      content: '*';
+      content: '*' / '';
+      font-size: 1rem;
+      margin-left: 4px;
+    }
+  }
+
+  &:has(.subtitle):not(:has(.title)) {
+    .subtitle::after {
+      content: '*';
+      content: '*' / '';
+      font-size: 1rem;
+      margin-left: 4px;
+    }
+  }
+
+  &:not(:has(.title), :has(.subtitle)) {
+    .required::after {
+      content: '*';
+      content: '*' / '';
+      font-size: 1rem;
+      position: absolute;
+      right: -16px;
+    }
+  }
+}
